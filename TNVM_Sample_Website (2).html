@@ -1,0 +1,1254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TNVM · Maritime Tamil Welfare Association · Nova Scotia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --red: #C0392B;
+  --red-light: #e8534a;
+  --gold: #D4A017;
+  --gold-light: #f0c040;
+  --dark: #0f0f0f;
+  --dark2: #1a1a1a;
+  --dark3: #242424;
+  --mid: #3a3a3a;
+  --border: rgba(255,255,255,0.08);
+  --text: #f0ece4;
+  --text2: #a09b92;
+  --text3: #6a6560;
+  --card-bg: #1c1c1c;
+  --card-border: rgba(255,255,255,0.06);
+  --radius: 14px;
+  --radius-lg: 20px;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--dark);
+  color: var(--text);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* ── NAV ── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 2.5rem; height: 64px;
+  background: rgba(15,15,15,0.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+}
+.nav-logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+.nav-logo-icon {
+  width: 36px; height: 36px; border-radius: 8px;
+  background: var(--red); display: flex; align-items: center; justify-content: center;
+  font-family: 'Playfair Display', serif; font-weight: 900; font-size: 16px; color: #fff;
+}
+.nav-logo-text { font-size: 14px; font-weight: 600; color: var(--text); letter-spacing: 0.02em; }
+.nav-logo-sub { font-size: 11px; color: var(--text2); }
+.nav-links { display: flex; gap: 0; align-items: center; }
+.nav-links a {
+  font-size: 13px; font-weight: 500; color: var(--text2); text-decoration: none;
+  padding: 0 14px; height: 64px; display: flex; align-items: center;
+  border-bottom: 2px solid transparent; transition: color .2s, border-color .2s;
+}
+.nav-links a:hover { color: var(--text); border-color: var(--red); }
+.nav-links a.active { color: var(--text); border-color: var(--red); }
+.nav-cta {
+  background: var(--red); color: #fff; padding: 8px 18px;
+  border-radius: 8px; font-size: 13px; font-weight: 600;
+  text-decoration: none; transition: background .2s; white-space: nowrap;
+}
+.nav-cta:hover { background: var(--red-light); }
+
+/* ── HERO ── */
+.hero {
+  min-height: 100vh; display: flex; align-items: center;
+  padding: 100px 2.5rem 60px;
+  position: relative; overflow: hidden;
+}
+.hero-bg {
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse 80% 60% at 70% 50%, rgba(192,57,43,0.12) 0%, transparent 70%),
+    radial-gradient(ellipse 50% 80% at 10% 80%, rgba(212,160,23,0.06) 0%, transparent 60%);
+}
+.hero-grid-lines {
+  position: absolute; inset: 0; opacity: 0.03;
+  background-image: repeating-linear-gradient(0deg, transparent, transparent 79px, rgba(255,255,255,0.5) 80px),
+    repeating-linear-gradient(90deg, transparent, transparent 79px, rgba(255,255,255,0.5) 80px);
+}
+.hero-content { position: relative; max-width: 680px; }
+.hero-tag {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: rgba(192,57,43,0.15); border: 1px solid rgba(192,57,43,0.3);
+  color: #e8a09a; font-size: 12px; font-weight: 600; letter-spacing: 0.08em;
+  padding: 5px 12px; border-radius: 99px; margin-bottom: 1.5rem;
+  text-transform: uppercase;
+}
+.hero-tag-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--red); animation: pulse 2s infinite; }
+@keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.4} }
+.hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(3rem, 6vw, 5.5rem);
+  font-weight: 900; line-height: 1.05;
+  margin-bottom: 1.5rem;
+  letter-spacing: -0.02em;
+}
+.hero h1 em { font-style: italic; color: var(--gold); }
+.hero-desc { font-size: 18px; color: var(--text2); line-height: 1.7; margin-bottom: 2.5rem; max-width: 520px; }
+.hero-actions { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 3.5rem; }
+.btn-primary {
+  background: var(--red); color: #fff; padding: 13px 26px;
+  border-radius: 10px; font-size: 15px; font-weight: 600;
+  text-decoration: none; border: none; cursor: pointer;
+  transition: background .2s, transform .15s;
+}
+.btn-primary:hover { background: var(--red-light); transform: translateY(-1px); }
+.btn-outline {
+  background: transparent; color: var(--text);
+  border: 1px solid rgba(255,255,255,0.2); padding: 13px 26px;
+  border-radius: 10px; font-size: 15px; font-weight: 500;
+  text-decoration: none; transition: border-color .2s, background .2s;
+}
+.btn-outline:hover { border-color: rgba(255,255,255,0.5); background: rgba(255,255,255,0.04); }
+.hero-stats { display: flex; gap: 40px; }
+.hero-stat { }
+.hero-stat-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.4rem; font-weight: 700; color: var(--text);
+  line-height: 1;
+}
+.hero-stat-num span { color: var(--gold); }
+.hero-stat-label { font-size: 13px; color: var(--text3); margin-top: 2px; }
+.hero-right {
+  position: absolute; right: 2.5rem; top: 50%; transform: translateY(-50%);
+  width: 340px;
+}
+.hero-card {
+  background: var(--card-bg); border: 1px solid var(--card-border);
+  border-radius: var(--radius-lg); padding: 1.5rem; margin-bottom: 12px;
+  animation: floatCard 6s ease-in-out infinite;
+}
+@keyframes floatCard { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-8px)} }
+.hero-card:nth-child(2) { animation-delay: -2s; margin-left: 30px; animation-duration: 5s; }
+.hero-card:nth-child(3) { animation-delay: -4s; margin-left: -10px; animation-duration: 7s; }
+.hero-card-label { font-size: 11px; color: var(--text3); letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 6px; }
+.hero-card-title { font-size: 15px; font-weight: 600; color: var(--text); }
+.hero-card-meta { font-size: 12px; color: var(--text2); margin-top: 4px; }
+.hero-card-badge {
+  display: inline-block; font-size: 10px; font-weight: 600;
+  padding: 3px 8px; border-radius: 6px; margin-top: 8px;
+}
+.badge-red { background: rgba(192,57,43,0.2); color: #e8a09a; }
+.badge-gold { background: rgba(212,160,23,0.2); color: #e8c860; }
+.badge-green { background: rgba(39,174,96,0.15); color: #5dba85; }
+
+/* ── SECTIONS ── */
+section { padding: 90px 2.5rem; max-width: 1160px; margin: 0 auto; }
+.section-tag {
+  font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--red); margin-bottom: 12px;
+}
+.section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2rem, 4vw, 3rem); font-weight: 700;
+  line-height: 1.1; margin-bottom: 16px;
+}
+.section-desc { font-size: 16px; color: var(--text2); max-width: 560px; line-height: 1.7; margin-bottom: 3rem; }
+
+/* ── DIVIDER ── */
+.section-divider { border: none; border-top: 1px solid var(--border); margin: 0; }
+
+/* ── FEATURES GRID ── */
+.features-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.feature-card {
+  background: var(--card-bg); border: 1px solid var(--card-border);
+  border-radius: var(--radius-lg); padding: 1.75rem;
+  transition: border-color .2s, transform .2s;
+  position: relative; overflow: hidden;
+}
+.feature-card::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+  background: var(--red); transform: scaleX(0); transition: transform .3s;
+  transform-origin: left;
+}
+.feature-card:hover { border-color: rgba(255,255,255,0.12); transform: translateY(-3px); }
+.feature-card:hover::before { transform: scaleX(1); }
+.feature-icon {
+  width: 44px; height: 44px; border-radius: 10px;
+  background: rgba(192,57,43,0.12); display: flex; align-items: center; justify-content: center;
+  font-size: 20px; margin-bottom: 1rem;
+}
+.feature-card h3 { font-size: 17px; font-weight: 600; margin-bottom: 8px; }
+.feature-card p { font-size: 14px; color: var(--text2); line-height: 1.65; }
+.feature-card.gold .feature-icon { background: rgba(212,160,23,0.12); }
+.feature-card.gold::before { background: var(--gold); }
+
+/* ── COMPARISON TABLE ── */
+.compare-section { background: var(--dark2); border-radius: var(--radius-lg); padding: 2.5rem; overflow: hidden; }
+.compare-header { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 0; margin-bottom: 0; }
+.compare-header-cell {
+  padding: 1rem 1.25rem; font-size: 13px; font-weight: 700; letter-spacing: 0.04em;
+  text-transform: uppercase; color: var(--text2);
+}
+.compare-header-cell.tnvm { color: var(--gold); }
+.compare-row { display: grid; grid-template-columns: 2fr 1fr 1fr; border-top: 1px solid var(--border); }
+.compare-cell {
+  padding: 14px 1.25rem; font-size: 14px; color: var(--text2);
+  display: flex; align-items: center; gap: 8px;
+}
+.compare-cell.feature { color: var(--text); font-weight: 500; }
+.compare-cell .tick { color: #5dba85; font-size: 16px; }
+.compare-cell .cross { color: #888; font-size: 16px; }
+.compare-cell .partial { color: var(--gold); font-size: 16px; }
+
+/* ── EVENTS ── */
+.events-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.event-card {
+  background: var(--card-bg); border: 1px solid var(--card-border);
+  border-radius: var(--radius-lg); overflow: hidden;
+  transition: transform .2s, border-color .2s;
+}
+.event-card:hover { transform: translateY(-4px); border-color: rgba(255,255,255,0.12); }
+.event-card-img {
+  height: 140px; background: var(--dark3);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 48px; position: relative;
+}
+.event-card-img-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(135deg, rgba(192,57,43,0.3), rgba(212,160,23,0.15));
+}
+.event-card-body { padding: 1.25rem; }
+.event-card-date {
+  font-size: 11px; font-weight: 700; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--red); margin-bottom: 6px;
+}
+.event-card h4 { font-size: 16px; font-weight: 600; margin-bottom: 6px; line-height: 1.3; }
+.event-card p { font-size: 13px; color: var(--text2); margin-bottom: 14px; }
+.event-rsvp {
+  display: inline-block; font-size: 12px; font-weight: 600;
+  color: var(--red); border: 1px solid rgba(192,57,43,0.4);
+  padding: 5px 12px; border-radius: 6px; text-decoration: none;
+  transition: background .2s, color .2s;
+}
+.event-rsvp:hover { background: var(--red); color: #fff; }
+
+/* ── SERVICES ── */
+.services-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+.service-card {
+  background: var(--card-bg); border: 1px solid var(--card-border);
+  border-radius: var(--radius-lg); padding: 2rem;
+  display: flex; gap: 1.25rem; align-items: flex-start;
+  transition: border-color .2s;
+}
+.service-card:hover { border-color: rgba(255,255,255,0.1); }
+.service-icon {
+  min-width: 52px; height: 52px; border-radius: 12px;
+  background: rgba(192,57,43,0.12);
+  display: flex; align-items: center; justify-content: center; font-size: 22px;
+}
+.service-body h3 { font-size: 17px; font-weight: 600; margin-bottom: 8px; }
+.service-body p { font-size: 14px; color: var(--text2); line-height: 1.6; margin-bottom: 12px; }
+.service-tag {
+  font-size: 11px; font-weight: 600; color: var(--text2);
+  background: var(--dark3); padding: 3px 9px; border-radius: 5px;
+  display: inline-block; margin-right: 6px; margin-bottom: 4px;
+}
+
+/* ── NEW FEATURES SHOWCASE ── */
+.new-features { background: var(--dark2); border-radius: var(--radius-lg); overflow: hidden; }
+.nf-tabs { display: flex; border-bottom: 1px solid var(--border); }
+.nf-tab {
+  padding: 14px 22px; font-size: 13px; font-weight: 600;
+  color: var(--text2); cursor: pointer; border-bottom: 2px solid transparent;
+  transition: color .2s, border-color .2s; user-select: none;
+}
+.nf-tab.active { color: var(--gold); border-color: var(--gold); }
+.nf-panel { padding: 2.5rem; display: none; }
+.nf-panel.active { display: grid; grid-template-columns: 1.1fr 1fr; gap: 3rem; align-items: center; }
+.nf-panel-text h3 { font-size: 22px; font-weight: 700; margin-bottom: 10px; }
+.nf-panel-text p { font-size: 15px; color: var(--text2); line-height: 1.7; margin-bottom: 1.5rem; }
+.nf-list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+.nf-list li { font-size: 14px; color: var(--text2); display: flex; gap: 10px; align-items: flex-start; }
+.nf-list li::before { content: '→'; color: var(--gold); flex-shrink: 0; font-weight: 700; }
+.nf-mockup {
+  background: var(--dark3); border-radius: var(--radius);
+  border: 1px solid var(--card-border); padding: 1.5rem;
+  min-height: 260px;
+}
+.nf-mock-title { font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text3); margin-bottom: 1rem; }
+.mock-item {
+  background: var(--dark2); border: 1px solid var(--card-border);
+  border-radius: 10px; padding: 12px 14px; margin-bottom: 8px;
+  display: flex; gap: 10px; align-items: center;
+}
+.mock-avatar {
+  width: 32px; height: 32px; border-radius: 50%;
+  background: var(--red); display: flex; align-items: center;
+  justify-content: center; font-size: 12px; font-weight: 700; flex-shrink: 0;
+}
+.mock-avatar.gold { background: rgba(212,160,23,0.3); color: var(--gold); }
+.mock-avatar.green { background: rgba(39,174,96,0.2); color: #5dba85; }
+.mock-info {}
+.mock-name { font-size: 13px; font-weight: 600; }
+.mock-sub { font-size: 11px; color: var(--text2); }
+.mock-badge { font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 4px; float: right; }
+.mock-progress { height: 4px; background: var(--dark3); border-radius: 2px; margin-top: 8px; }
+.mock-progress-fill { height: 4px; background: var(--red); border-radius: 2px; }
+
+/* ── NEWSLETTER ── */
+.newsletter-section {
+  background: linear-gradient(135deg, rgba(192,57,43,0.15) 0%, rgba(212,160,23,0.08) 100%);
+  border: 1px solid rgba(192,57,43,0.2); border-radius: var(--radius-lg);
+  padding: 3rem; text-align: center;
+}
+.newsletter-section h2 { font-family: 'Playfair Display', serif; font-size: 2.2rem; margin-bottom: 10px; }
+.newsletter-section p { color: var(--text2); font-size: 16px; margin-bottom: 2rem; }
+.newsletter-form { display: flex; gap: 10px; max-width: 460px; margin: 0 auto; }
+.newsletter-input {
+  flex: 1; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12);
+  color: var(--text); padding: 12px 16px; border-radius: 10px; font-size: 14px;
+  font-family: 'DM Sans', sans-serif; outline: none;
+  transition: border-color .2s;
+}
+.newsletter-input::placeholder { color: var(--text3); }
+.newsletter-input:focus { border-color: var(--red); }
+.newsletter-btn {
+  background: var(--red); color: #fff; border: none; padding: 12px 22px;
+  border-radius: 10px; font-size: 14px; font-weight: 600; cursor: pointer;
+  transition: background .2s; white-space: nowrap; font-family: 'DM Sans', sans-serif;
+}
+.newsletter-btn:hover { background: var(--red-light); }
+
+/* ── MEMBER WALL ── */
+.member-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
+.member-card {
+  background: var(--card-bg); border: 1px solid var(--card-border);
+  border-radius: var(--radius); padding: 1rem; text-align: center;
+  transition: border-color .2s;
+}
+.member-card:hover { border-color: rgba(255,255,255,0.12); }
+.member-avatar {
+  width: 52px; height: 52px; border-radius: 50%; margin: 0 auto 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px; font-weight: 700; color: #fff;
+}
+.member-name { font-size: 13px; font-weight: 600; margin-bottom: 2px; }
+.member-role { font-size: 11px; color: var(--text2); }
+
+/* ── LANGUAGE TOGGLE ── */
+.lang-toggle {
+  display: flex; gap: 6px; align-items: center;
+  background: rgba(255,255,255,0.05); border: 1px solid var(--border);
+  border-radius: 8px; padding: 4px 6px;
+}
+.lang-btn {
+  font-size: 12px; font-weight: 600; padding: 4px 10px;
+  border-radius: 5px; border: none; cursor: pointer;
+  background: transparent; color: var(--text2); transition: all .2s;
+  font-family: 'DM Sans', sans-serif;
+}
+.lang-btn.active { background: var(--red); color: #fff; }
+
+/* ── IMPACT NUMBERS ── */
+.impact-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--border); border-radius: var(--radius-lg); overflow: hidden; }
+.impact-cell { background: var(--card-bg); padding: 2rem; text-align: center; }
+.impact-num { font-family: 'Playfair Display', serif; font-size: 3rem; font-weight: 700; color: var(--text); }
+.impact-num span { color: var(--red); }
+.impact-label { font-size: 13px; color: var(--text2); margin-top: 4px; }
+
+/* ── INSPIRATION BOX ── */
+.inspiration { background: var(--dark2); border-radius: var(--radius-lg); padding: 2.5rem; margin-top: 3rem; }
+.inspiration h3 { font-size: 18px; font-weight: 700; margin-bottom: 1rem; }
+.orgs-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.org-card {
+  background: var(--dark3); border: 1px solid var(--card-border);
+  border-radius: var(--radius); padding: 1.25rem;
+}
+.org-country { font-size: 11px; font-weight: 700; color: var(--red); letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 4px; }
+.org-name { font-size: 15px; font-weight: 600; margin-bottom: 6px; }
+.org-feat { font-size: 12px; color: var(--text2); line-height: 1.6; }
+.org-lessons { margin-top: 8px; }
+.org-lesson-tag {
+  font-size: 10px; background: rgba(255,255,255,0.06);
+  color: var(--text2); padding: 2px 7px; border-radius: 4px;
+  display: inline-block; margin: 2px 2px 0 0;
+}
+
+/* ── FOOTER ── */
+footer {
+  background: var(--dark2); border-top: 1px solid var(--border);
+  padding: 3rem 2.5rem; margin-top: 2rem;
+}
+.footer-inner { max-width: 1160px; margin: 0 auto; display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 3rem; }
+.footer-about p { font-size: 14px; color: var(--text2); line-height: 1.7; margin: 12px 0; }
+.footer-col h4 { font-size: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text2); margin-bottom: 1rem; }
+.footer-col a { display: block; font-size: 14px; color: var(--text2); text-decoration: none; margin-bottom: 8px; transition: color .2s; }
+.footer-col a:hover { color: var(--text); }
+.footer-bottom { max-width: 1160px; margin: 2rem auto 0; padding-top: 1.5rem; border-top: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+.footer-bottom p { font-size: 13px; color: var(--text3); }
+.footer-social { display: flex; gap: 10px; }
+.social-icon {
+  width: 34px; height: 34px; border-radius: 8px;
+  background: rgba(255,255,255,0.05); border: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 14px; text-decoration: none; transition: background .2s;
+}
+.social-icon:hover { background: rgba(255,255,255,0.1); }
+
+/* ── PRESENTATION BANNER ── */
+.pres-banner {
+  background: linear-gradient(90deg, rgba(212,160,23,0.15), rgba(192,57,43,0.15));
+  border-bottom: 1px solid rgba(212,160,23,0.2);
+  text-align: center; padding: 10px 2rem; font-size: 13px; color: var(--gold);
+  font-weight: 600; letter-spacing: 0.03em;
+}
+.pres-banner span { color: var(--text2); font-weight: 400; margin-left: 8px; }
+
+/* ── SCROLL ANIMATION ── */
+.fade-in { opacity: 0; transform: translateY(24px); transition: opacity .6s ease, transform .6s ease; }
+.fade-in.visible { opacity: 1; transform: translateY(0); }
+
+@media (max-width: 900px) {
+  .hero-right { display: none; }
+  .features-grid, .events-row { grid-template-columns: 1fr; }
+  .nav-links { display: none; }
+  .nf-panel.active { grid-template-columns: 1fr; }
+  .impact-row { grid-template-columns: repeat(2,1fr); }
+  .member-grid { grid-template-columns: repeat(3,1fr); }
+  .footer-inner { grid-template-columns: 1fr 1fr; }
+  .services-grid { grid-template-columns: 1fr; }
+  .compare-section { overflow-x: auto; }
+  .orgs-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- Presentation banner -->
+<div class="pres-banner">
+  🎯 SAMPLE WEBSITE MOCKUP — Presented to TNVM Team
+  <span>This is a preview of what the new tnvm.org could look like</span>
+</div>
+
+<!-- Nav -->
+<nav>
+  <a href="#" class="nav-logo">
+    <div class="nav-logo-icon">த</div>
+    <div>
+      <div class="nav-logo-text">TNVM</div>
+      <div class="nav-logo-sub">Maritime Tamil Welfare</div>
+    </div>
+  </a>
+  <div class="nav-links">
+    <a href="#" class="active">Home</a>
+    <a href="#services">Services</a>
+    <a href="#events">Events</a>
+    <a href="#community">Community</a>
+    <a href="#resources">Resources</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <div style="display:flex;gap:10px;align-items:center;">
+    <div class="lang-toggle">
+      <button class="lang-btn active" onclick="setLang('EN',this)">EN</button>
+      <button class="lang-btn" onclick="setLang('தமிழ்',this)">தமிழ்</button>
+    </div>
+    <a href="#join" class="nav-cta">Join TNVM</a>
+  </div>
+</nav>
+
+<!-- Hero -->
+<div class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid-lines"></div>
+  <div class="hero-content">
+    <div class="hero-tag">
+      <div class="hero-tag-dot"></div>
+      Nova Scotia's Tamil Community Hub
+    </div>
+    <h1>Home Away<br>From <em>Home</em></h1>
+    <p class="hero-desc">TNVM connects over 3,000 Tamil families across Nova Scotia — with events, education, resources, and community support to help everyone thrive.</p>
+    <div class="hero-actions">
+      <a href="#join" class="btn-primary">Join the Community</a>
+      <a href="#events" class="btn-outline">View Upcoming Events</a>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <div class="hero-stat-num">3<span>K+</span></div>
+        <div class="hero-stat-label">Tamil families in NS</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">20<span>+</span></div>
+        <div class="hero-stat-label">Events since 2023</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">5<span>+</span></div>
+        <div class="hero-stat-label">Active programs</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-card">
+      <div class="hero-card-label">Upcoming Event</div>
+      <div class="hero-card-title">Start Music Night 2026</div>
+      <div class="hero-card-meta">April 12 · Halifax · 6:00 PM</div>
+      <div class="hero-card-badge badge-red">14 spots left</div>
+    </div>
+    <div class="hero-card">
+      <div class="hero-card-label">New Resource</div>
+      <div class="hero-card-title">Nova Know-How: Settlement Guide</div>
+      <div class="hero-card-meta">Immigration · Healthcare · Schools</div>
+      <div class="hero-card-badge badge-gold">Free Download</div>
+    </div>
+    <div class="hero-card">
+      <div class="hero-card-label">Tamil Language School</div>
+      <div class="hero-card-title">Muthamizh Padasalai</div>
+      <div class="hero-card-meta">Saturday classes · All ages welcome</div>
+      <div class="hero-card-badge badge-green">Enrolling Now</div>
+    </div>
+  </div>
+</div>
+
+<hr class="section-divider">
+
+<!-- Impact Numbers -->
+<section class="fade-in">
+  <div class="impact-row">
+    <div class="impact-cell">
+      <div class="impact-num">3<span>K+</span></div>
+      <div class="impact-label">Tamil people in Nova Scotia</div>
+    </div>
+    <div class="impact-cell">
+      <div class="impact-num">20<span>+</span></div>
+      <div class="impact-label">Community events organized</div>
+    </div>
+    <div class="impact-cell">
+      <div class="impact-num">4</div>
+      <div class="impact-label">Government recognitions received</div>
+    </div>
+    <div class="impact-cell">
+      <div class="impact-num">100<span>+</span></div>
+      <div class="impact-label">Active volunteers</div>
+    </div>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<!-- New Features: What We're Adding -->
+<section id="features" class="fade-in">
+  <div class="section-tag">New Features</div>
+  <div class="section-title">More ways to connect,<br>serve, and grow</div>
+  <div class="section-desc">Based on the best Tamil diaspora organisations worldwide, here's what we're building for Nova Scotia's Tamil community.</div>
+  <div class="features-grid">
+    <div class="feature-card">
+      <div class="feature-icon">📅</div>
+      <h3>Events Calendar & RSVP</h3>
+      <p>Browse all upcoming TNVM events with dates, locations, and one-click RSVP. Get automatic reminders by SMS or email before each event.</p>
+    </div>
+    <div class="feature-card gold">
+      <div class="feature-icon">🎓</div>
+      <h3>Tamil Language School Portal</h3>
+      <p>Parents can enrol children online, track progress, and receive updates from Muthamizh Padasalai — all from the website.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">💼</div>
+      <h3>Tamil Professionals Network</h3>
+      <p>Inspired by CTPA Canada — a directory of Tamil professionals in Nova Scotia offering mentorship, job referrals, and career advice for newcomers.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">🏠</div>
+      <h3>Newcomer Settlement Hub</h3>
+      <p>A free resource centre for Tamils new to Nova Scotia — housing, health cards, school enrollment, driving licences, and more. In Tamil and English.</p>
+    </div>
+    <div class="feature-card gold">
+      <div class="feature-icon">📰</div>
+      <h3>Community Newsletter</h3>
+      <p>Monthly email with upcoming events, member spotlights, and helpful guides for life in Nova Scotia. Subscribe in one click.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">🤝</div>
+      <h3>Volunteer & Membership Portal</h3>
+      <p>Sign up as a TNVM member or volunteer. Track your contribution hours, get your membership card, and vote in elections — all online.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">🌐</div>
+      <h3>Tamil Language Toggle</h3>
+      <p>Every page available in both English and Tamil. Critical for elderly community members and recent arrivals who are more comfortable in Tamil.</p>
+    </div>
+    <div class="feature-card gold">
+      <div class="feature-icon">🏆</div>
+      <h3>Youth Achievement Wall</h3>
+      <p>Inspired by CTPA's "30 Under 30" — a public showcase celebrating Tamil youth achievements in academics, sports, arts, and business across Nova Scotia.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">💬</div>
+      <h3>Community Notice Board</h3>
+      <p>Post and find: jobs, tutors, rides, roommates, Tamil groceries, and cultural items. A digital version of the community bulletin board.</p>
+    </div>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<!-- Events Section -->
+<section id="events" class="fade-in">
+  <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:2rem;">
+    <div>
+      <div class="section-tag">Upcoming Events</div>
+      <div class="section-title" style="margin-bottom:0">Don't miss what's next</div>
+    </div>
+    <a href="#" class="btn-outline" style="font-size:13px;padding:10px 18px;">View all events →</a>
+  </div>
+  <div class="events-row">
+    <div class="event-card">
+      <div class="event-card-img">🎵<div class="event-card-img-overlay"></div></div>
+      <div class="event-card-body">
+        <div class="event-card-date">April 12, 2026 · Saturday</div>
+        <h4>Start Music Night 2026</h4>
+        <p>An evening of Tamil music, culture, and community. Live performances, food, and celebration.</p>
+        <a href="#" class="event-rsvp">RSVP Now</a>
+      </div>
+    </div>
+    <div class="event-card">
+      <div class="event-card-img" style="font-size:44px;">🏸<div class="event-card-img-overlay"></div></div>
+      <div class="event-card-body">
+        <div class="event-card-date">May 3, 2026 · Saturday</div>
+        <h4>Badminton Tournament 2026</h4>
+        <p>Open to all skill levels. Singles and doubles categories for adults and youth. Trophies and prizes.</p>
+        <a href="#" class="event-rsvp">Register Team</a>
+      </div>
+    </div>
+    <div class="event-card">
+      <div class="event-card-img" style="font-size:44px;">🎓<div class="event-card-img-overlay"></div></div>
+      <div class="event-card-body">
+        <div class="event-card-date">June 7, 2026 · Sunday</div>
+        <h4>Nova Know-How Season 3</h4>
+        <p>Free workshop series for newcomers — immigration updates, tax tips, healthcare, and more.</p>
+        <a href="#" class="event-rsvp">Reserve Seat</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<!-- Services -->
+<section id="services" class="fade-in">
+  <div class="section-tag">Our Services</div>
+  <div class="section-title">How we serve<br>the community</div>
+  <div class="section-desc">Every service is free to registered TNVM members. Here's how we support Tamil families across Nova Scotia.</div>
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-icon">📚</div>
+      <div class="service-body">
+        <h3>Tamil Language School</h3>
+        <p>Weekly Saturday classes for children of all ages. Certified teachers, structured curriculum, and cultural activities — keeping Tamil alive in Maritime Canada.</p>
+        <span class="service-tag">Ages 4–16</span>
+        <span class="service-tag">Free for members</span>
+        <span class="service-tag">Saturday mornings</span>
+      </div>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🏘️</div>
+      <div class="service-body">
+        <h3>Newcomer Settlement Support</h3>
+        <p>We connect new arrivals to housing, health cards, school enrollment, and Nova Scotia services. Volunteers available to help in Tamil.</p>
+        <span class="service-tag">Free</span>
+        <span class="service-tag">Tamil-speaking volunteers</span>
+        <span class="service-tag">By appointment</span>
+      </div>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">👩‍🎓</div>
+      <div class="service-body">
+        <h3>Educational Support</h3>
+        <p>Free tutoring for Tamil students in math, science, and English. Scholarship guidance and study groups for university-bound students.</p>
+        <span class="service-tag">Grades 1–12</span>
+        <span class="service-tag">University prep</span>
+        <span class="service-tag">Volunteer tutors</span>
+      </div>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">👩‍💼</div>
+      <div class="service-body">
+        <h3>Women's Empowerment</h3>
+        <p>Skill-building workshops, networking events, and leadership programs for Tamil women. Business mentorship and entrepreneurship support available.</p>
+        <span class="service-tag">All ages</span>
+        <span class="service-tag">Leadership</span>
+        <span class="service-tag">Entrepreneurship</span>
+      </div>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🚀</div>
+      <div class="service-body">
+        <h3>Youth Leadership Program</h3>
+        <p>Civic engagement, community service, and leadership development for Tamil youth aged 16–25. Build skills that matter beyond school.</p>
+        <span class="service-tag">Ages 16–25</span>
+        <span class="service-tag">Mentorship</span>
+        <span class="service-tag">Civic engagement</span>
+      </div>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">💼</div>
+      <div class="service-body">
+        <h3>Professional Network <span style="font-size:10px;color:var(--gold);font-weight:700;background:rgba(212,160,23,0.15);padding:2px 6px;border-radius:4px;vertical-align:middle;">NEW</span></h3>
+        <p>Connect with Tamil professionals in Nova Scotia for career guidance, job referrals, credential recognition support, and mentorship for newcomers entering the workforce.</p>
+        <span class="service-tag">Career</span>
+        <span class="service-tag">Mentorship</span>
+        <span class="service-tag">Networking</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<!-- New Feature Showcase (tabbed) -->
+<section id="community" class="fade-in">
+  <div class="section-tag">Feature Preview</div>
+  <div class="section-title">What the new site<br>will look like</div>
+  <div class="section-desc">Click the tabs below to explore proposed new features — each inspired by the best Tamil diaspora organisations worldwide.</div>
+  <div class="new-features">
+    <div class="nf-tabs">
+      <div class="nf-tab active" onclick="showTab('members',this)">Member Directory</div>
+      <div class="nf-tab" onclick="showTab('resources',this)">Resource Hub</div>
+      <div class="nf-tab" onclick="showTab('noticeboard',this)">Notice Board</div>
+      <div class="nf-tab" onclick="showTab('youth',this)">Youth Wall</div>
+    </div>
+    <div id="tab-members" class="nf-panel active">
+      <div class="nf-panel-text">
+        <h3>Tamil Professionals Directory</h3>
+        <p>A searchable directory of Tamil professionals in Nova Scotia — doctors, lawyers, engineers, teachers, and more. Newcomers can find mentors and get career guidance from established Tamil professionals.</p>
+        <ul class="nf-list">
+          <li>Search by profession, industry, or city</li>
+          <li>Request mentorship or career advice directly</li>
+          <li>Inspired by CTPA Canada's Paalam program</li>
+          <li>Confidential — members control their own listing</li>
+        </ul>
+      </div>
+      <div class="nf-mockup">
+        <div class="nf-mock-title">Tamil Professionals · Nova Scotia</div>
+        <div class="mock-item">
+          <div class="mock-avatar">VR</div>
+          <div class="mock-info" style="flex:1">
+            <div class="mock-name">Dr. Vijay Rajan <span class="mock-badge badge-gold">Mentor</span></div>
+            <div class="mock-sub">Family Physician · Halifax · IWK Health</div>
+          </div>
+        </div>
+        <div class="mock-item">
+          <div class="mock-avatar gold">SK</div>
+          <div class="mock-info" style="flex:1">
+            <div class="mock-name">Sangeetha Kumar <span class="mock-badge badge-green">Open to connect</span></div>
+            <div class="mock-sub">Software Engineer · Dartmouth · 8 yrs exp</div>
+          </div>
+        </div>
+        <div class="mock-item">
+          <div class="mock-avatar green">MP</div>
+          <div class="mock-info" style="flex:1">
+            <div class="mock-name">Murugan Pillai</div>
+            <div class="mock-sub">Immigration Lawyer · Halifax · 15 yrs exp</div>
+          </div>
+        </div>
+        <div class="mock-item">
+          <div class="mock-avatar" style="background:#5a4090">AT</div>
+          <div class="mock-info" style="flex:1">
+            <div class="mock-name">Asha Thangaraj <span class="mock-badge badge-red">Hiring</span></div>
+            <div class="mock-sub">Restaurant Owner · Bedford · Entrepreneur</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div id="tab-resources" class="nf-panel">
+      <div class="nf-panel-text">
+        <h3>Newcomer Resource Hub</h3>
+        <p>A free, bilingual guide to life in Nova Scotia — written by Tamils who've been through it. Everything from getting a health card to finding Tamil grocery stores near you.</p>
+        <ul class="nf-list">
+          <li>Step-by-step guides in Tamil and English</li>
+          <li>Find Tamil doctors, stores, temples nearby</li>
+          <li>School enrollment and daycare guides</li>
+          <li>TNVM volunteers available by phone or chat</li>
+        </ul>
+      </div>
+      <div class="nf-mockup">
+        <div class="nf-mock-title">Resource Categories</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+          <div class="mock-item" style="justify-content:flex-start;">
+            <span style="font-size:18px;">🏥</span>
+            <div><div class="mock-name" style="font-size:12px">Healthcare</div><div class="mock-sub">Health cards, doctors</div></div>
+          </div>
+          <div class="mock-item" style="justify-content:flex-start;">
+            <span style="font-size:18px;">🏠</span>
+            <div><div class="mock-name" style="font-size:12px">Housing</div><div class="mock-sub">Rentals, rights</div></div>
+          </div>
+          <div class="mock-item" style="justify-content:flex-start;">
+            <span style="font-size:18px;">🎒</span>
+            <div><div class="mock-name" style="font-size:12px">Schools</div><div class="mock-sub">Enrollment, zones</div></div>
+          </div>
+          <div class="mock-item" style="justify-content:flex-start;">
+            <span style="font-size:18px;">💳</span>
+            <div><div class="mock-name" style="font-size:12px">Government ID</div><div class="mock-sub">SIN, drivers licence</div></div>
+          </div>
+          <div class="mock-item" style="justify-content:flex-start;">
+            <span style="font-size:18px;">🛒</span>
+            <div><div class="mock-name" style="font-size:12px">Tamil Stores</div><div class="mock-sub">Groceries, spices</div></div>
+          </div>
+          <div class="mock-item" style="justify-content:flex-start;">
+            <span style="font-size:18px;">🛐</span>
+            <div><div class="mock-name" style="font-size:12px">Temples</div><div class="mock-sub">Nearby places</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div id="tab-noticeboard" class="nf-panel">
+      <div class="nf-panel-text">
+        <h3>Community Notice Board</h3>
+        <p>A digital bulletin board exclusively for TNVM members. Post and find jobs, tutoring, carpooling, rooms for rent, and community announcements — all in one place.</p>
+        <ul class="nf-list">
+          <li>Post jobs, gigs, and volunteer opportunities</li>
+          <li>Find Tamil tutors or offer tutoring services</li>
+          <li>Carpooling to TNVM events from different areas</li>
+          <li>Tamil grocery co-op bulk buying coordination</li>
+        </ul>
+      </div>
+      <div class="nf-mockup">
+        <div class="nf-mock-title">Recent Notices</div>
+        <div class="mock-item" style="flex-direction:column;align-items:flex-start;gap:4px;">
+          <div style="display:flex;gap:8px;align-items:center;width:100%">
+            <span style="font-size:14px">💼</span>
+            <div class="mock-name" style="flex:1">Software Developer — Dartmouth firm hiring</div>
+            <span class="mock-badge badge-green" style="float:none">Jobs</span>
+          </div>
+          <div class="mock-sub" style="padding-left:22px">Posted by Rajan · 2 days ago</div>
+        </div>
+        <div class="mock-item" style="flex-direction:column;align-items:flex-start;gap:4px;">
+          <div style="display:flex;gap:8px;align-items:center;width:100%">
+            <span style="font-size:14px">🚗</span>
+            <div class="mock-name" style="flex:1">Carpool to Start Music from Bedford</div>
+            <span class="mock-badge badge-red" style="float:none">Carpool</span>
+          </div>
+          <div class="mock-sub" style="padding-left:22px">Posted by Meena · 4 hrs ago · 2 seats left</div>
+        </div>
+        <div class="mock-item" style="flex-direction:column;align-items:flex-start;gap:4px;">
+          <div style="display:flex;gap:8px;align-items:center;width:100%">
+            <span style="font-size:14px">📖</span>
+            <div class="mock-name" style="flex:1">Math tutor available for Grade 10–12</div>
+            <span class="mock-badge badge-gold" style="float:none">Tutoring</span>
+          </div>
+          <div class="mock-sub" style="padding-left:22px">Posted by Karthik · 1 week ago · Free for members</div>
+        </div>
+      </div>
+    </div>
+    <div id="tab-youth" class="nf-panel">
+      <div class="nf-panel-text">
+        <h3>Youth Achievement Wall</h3>
+        <p>Inspired by CTPA Canada's "30 Under 30" — a public celebration of Tamil youth achievements across Nova Scotia. Sports, academics, arts, business, and community service.</p>
+        <ul class="nf-list">
+          <li>Nominated by community, voted publicly</li>
+          <li>Shared on social media — builds community pride</li>
+          <li>Annual awards ceremony at TNVM gala</li>
+          <li>Motivates next generation of Tamil youth</li>
+        </ul>
+      </div>
+      <div class="nf-mockup">
+        <div class="nf-mock-title">Tamil Youth — Nova Scotia Achievers 2026</div>
+        <div class="mock-item">
+          <div class="mock-avatar" style="background:rgba(212,160,23,0.4);color:var(--gold);font-size:22px;">🏆</div>
+          <div style="flex:1">
+            <div class="mock-name">Priya Natarajan, 19</div>
+            <div class="mock-sub">Dalhousie Medicine · Dean's List · TNVM volunteer</div>
+            <div class="mock-progress" style="margin-top:6px;"><div class="mock-progress-fill" style="width:92%;background:var(--gold)"></div></div>
+          </div>
+        </div>
+        <div class="mock-item">
+          <div class="mock-avatar" style="background:rgba(192,57,43,0.3);font-size:22px;">⚽</div>
+          <div style="flex:1">
+            <div class="mock-name">Arun Chandrasekaran, 17</div>
+            <div class="mock-sub">NS Provincial Soccer Team · NSSSA champion</div>
+            <div class="mock-progress" style="margin-top:6px;"><div class="mock-progress-fill" style="width:78%"></div></div>
+          </div>
+        </div>
+        <div class="mock-item">
+          <div class="mock-avatar green" style="font-size:22px;">🎨</div>
+          <div style="flex:1">
+            <div class="mock-name">Kavitha Suresh, 22</div>
+            <div class="mock-sub">NSCAD graduate · Tamil heritage muralist · Artist</div>
+            <div class="mock-progress" style="margin-top:6px;"><div class="mock-progress-fill" style="width:85%;background:#5dba85"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<!-- What top Tamil orgs do (Inspiration) -->
+<section id="resources" class="fade-in">
+  <div class="section-tag">Global Inspiration</div>
+  <div class="section-title">What the best Tamil<br>organisations do</div>
+  <div class="section-desc">We studied 6 leading Tamil diaspora organisations worldwide. Here's what TNVM can learn from each of them to better serve Nova Scotia's 3,000+ Tamil community.</div>
+  <div class="inspiration">
+    <div class="orgs-grid">
+      <div class="org-card">
+        <div class="org-country">🇨🇦 Canada · Toronto</div>
+        <div class="org-name">CTPA — Canadian Tamil Professional Association</div>
+        <div class="org-feat">Mentorship "Paalam" program connecting 1,000s of Tamil professionals. Annual "Toast to Success" conference. Strong LinkedIn presence.</div>
+        <div class="org-lessons">
+          <span class="org-lesson-tag">Professionals directory</span>
+          <span class="org-lesson-tag">Mentorship program</span>
+          <span class="org-lesson-tag">Career webinars</span>
+        </div>
+      </div>
+      <div class="org-card">
+        <div class="org-country">🌐 Global · Canada-based</div>
+        <div class="org-name">TamilCulture.com</div>
+        <div class="org-feat">Stories, profiles, and news from Tamil creators worldwide. Member profiles, community platform. 30 Under 30 youth spotlight. Huge engagement.</div>
+        <div class="org-lessons">
+          <span class="org-lesson-tag">Youth achievement wall</span>
+          <span class="org-lesson-tag">Community stories</span>
+          <span class="org-lesson-tag">Member profiles</span>
+        </div>
+      </div>
+      <div class="org-card">
+        <div class="org-country">🇦🇺 Australia · Sydney</div>
+        <div class="org-name">ATPA — Australian Tamil Professional Association</div>
+        <div class="org-feat">Modelled on CTPA. Balances Tamil identity with professional integration. Events, networking, and strong social media presence for Tamil Australians.</div>
+        <div class="org-lessons">
+          <span class="org-lesson-tag">Identity + profession</span>
+          <span class="org-lesson-tag">Social media first</span>
+          <span class="org-lesson-tag">Young leadership</span>
+        </div>
+      </div>
+      <div class="org-card">
+        <div class="org-country">🇬🇧 UK · London</div>
+        <div class="org-name">British Tamil Forum</div>
+        <div class="org-feat">Bi-weekly newsletter, political advocacy, welfare fund, scholarship program. Online petition platform for community issues. Strong event calendar.</div>
+        <div class="org-lessons">
+          <span class="org-lesson-tag">Welfare fund</span>
+          <span class="org-lesson-tag">Scholarship program</span>
+          <span class="org-lesson-tag">Newsletter</span>
+        </div>
+      </div>
+      <div class="org-card">
+        <div class="org-country">🇨🇭 Switzerland · Zurich</div>
+        <div class="org-name">"Little Jaffna" Community Orgs</div>
+        <div class="org-feat">Cultural festivals draw Tamils from across Europe. Tamil language preservation is central. Temples, cultural schools, and international conference hosting.</div>
+        <div class="org-lessons">
+          <span class="org-lesson-tag">Cultural preservation</span>
+          <span class="org-lesson-tag">Language schools</span>
+          <span class="org-lesson-tag">Festivals</span>
+        </div>
+      </div>
+      <div class="org-card">
+        <div class="org-country">🇸🇬 Singapore · National</div>
+        <div class="org-name">Tamil Language Council Singapore</div>
+        <div class="org-feat">Tamil is an official language. Bilingual websites standard. Tamil radio, newspaper, digital content. Full bilingual government interface as model.</div>
+        <div class="org-lessons">
+          <span class="org-lesson-tag">Bilingual by default</span>
+          <span class="org-lesson-tag">Digital-first</span>
+          <span class="org-lesson-tag">Government recognition</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<!-- How We Compare -->
+<section class="fade-in">
+  <div class="section-tag">Comparison</div>
+  <div class="section-title">Where TNVM stands<br>— and where we're going</div>
+  <div class="section-desc">Comparing TNVM today with what leading Tamil diaspora sites offer, and what the new TNVM will have.</div>
+  <div class="compare-section">
+    <div class="compare-header">
+      <div class="compare-header-cell">Feature</div>
+      <div class="compare-header-cell">Other Tamil orgs (CTPA, BTF)</div>
+      <div class="compare-header-cell tnvm">TNVM New Site ✦</div>
+    </div>
+    <div class="compare-row">
+      <div class="compare-cell feature">Events calendar with RSVP</div>
+      <div class="compare-cell"><span class="tick">✓</span> Yes</div>
+      <div class="compare-cell"><span class="tick">✓</span> Adding now</div>
+    </div>
+    <div class="compare-row">
+      <div class="compare-cell feature">Online membership registration</div>
+      <div class="compare-cell"><span class="tick">✓</span> Yes</div>
+      <div class="compare-cell"><span class="tick">✓</span> Adding now</div>
+    </div>
+    <div class="compare-row">
+      <div class="compare-cell feature">Tamil language toggle</div>
+      <div class="compare-cell"><span class="tick">✓</span> Most have it</div>
+      <div class="compare-cell"><span class="tick">✓</span> Adding now</div>
+    </div>
+    <div class="compare-row">
+      <div class="compare-cell feature">Professionals / mentorship network</div>
+      <div class="compare-cell"><span class="tick">✓</span> CTPA, ATPA</div>
+      <div class="compare-cell"><span class="tick">✓</span> Proposed — Phase 2</div>
+    </div>
+    <div class="compare-row">
+      <div class="compare-cell feature">Newcomer settlement resources</div>
+      <div class="compare-cell"><span class="partial">~</span> Some have it</div>
+      <div class="compare-cell"><span class="tick">✓</span> Nova Scotia specific</div>
+    </div>
+    <div class="compare-row">
+      <div class="compare-cell feature">Youth achievement spotlight</div>
+      <div class="compare-cell"><span class="tick">✓</span> TamilCulture 30 under 30</div>
+      <div class="compare-cell"><span class="tick">✓</span> Proposed — Phase 3</div>
+    </div>
+    <div class="compare-row">
+      <div class="compare-cell feature">Community notice board</div>
+      <div class="compare-cell"><span class="partial">~</span> Some have it</div>
+      <div class="compare-cell"><span class="tick">✓</span> Proposed — Phase 2</div>
+    </div>
+    <div class="compare-row">
+      <div class="compare-cell feature">Working contact form</div>
+      <div class="compare-cell"><span class="tick">✓</span> Always</div>
+      <div class="compare-cell"><span class="tick">✓</span> Fixing now</div>
+    </div>
+    <div class="compare-row">
+      <div class="compare-cell feature">Mobile-optimised</div>
+      <div class="compare-cell"><span class="tick">✓</span> Yes</div>
+      <div class="compare-cell"><span class="tick">✓</span> Redesigning</div>
+    </div>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<!-- Member Wall -->
+<section class="fade-in">
+  <div class="section-tag">Community</div>
+  <div class="section-title">Our growing community</div>
+  <div class="section-desc">When you join TNVM, you join a network of Tamil professionals, families, students, and volunteers across Nova Scotia.</div>
+  <div class="member-grid">
+    <div class="member-card">
+      <div class="member-avatar" style="background:var(--red)">SR</div>
+      <div class="member-name">Suresh R.</div>
+      <div class="member-role">Engineer · Halifax</div>
+    </div>
+    <div class="member-card">
+      <div class="member-avatar" style="background:#5a4090">PT</div>
+      <div class="member-name">Priya T.</div>
+      <div class="member-role">Teacher · Dartmouth</div>
+    </div>
+    <div class="member-card">
+      <div class="member-avatar" style="background:#1a7a4a">MK</div>
+      <div class="member-name">Mani K.</div>
+      <div class="member-role">IT Specialist · Truro</div>
+    </div>
+    <div class="member-card">
+      <div class="member-avatar" style="background:#c07830">AV</div>
+      <div class="member-name">Anbu V.</div>
+      <div class="member-role">Nurse · Sydney</div>
+    </div>
+    <div class="member-card">
+      <div class="member-avatar" style="background:#2a6090">KN</div>
+      <div class="member-name">Kavitha N.</div>
+      <div class="member-role">Student · Dal</div>
+    </div>
+    <div class="member-card">
+      <div class="member-avatar" style="background:var(--red)">RS</div>
+      <div class="member-name">Rajan S.</div>
+      <div class="member-role">Doctor · Amherst</div>
+    </div>
+    <div class="member-card">
+      <div class="member-avatar" style="background:#5a4090">TM</div>
+      <div class="member-name">Thilaga M.</div>
+      <div class="member-role">Accountant · HRM</div>
+    </div>
+    <div class="member-card">
+      <div class="member-avatar" style="background:#1a7a4a">VK</div>
+      <div class="member-name">Vijay K.</div>
+      <div class="member-role">Lawyer · Halifax</div>
+    </div>
+    <div class="member-card">
+      <div class="member-avatar" style="background:#c07830">SL</div>
+      <div class="member-name">Saranya L.</div>
+      <div class="member-role">Artist · Wolfville</div>
+    </div>
+    <div class="member-card">
+      <div class="member-avatar" style="background:#2a6090">+</div>
+      <div class="member-name">You!</div>
+      <div class="member-role">Join TNVM today</div>
+    </div>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<!-- Newsletter Signup -->
+<section id="join" class="fade-in" style="padding-top:40px">
+  <div class="newsletter-section">
+    <div class="section-tag" style="text-align:center">Stay Connected</div>
+    <h2>Never miss a TNVM moment</h2>
+    <p>Join 3,000+ Tamil families in Nova Scotia. Get event reminders, community news, and helpful guides — straight to your inbox.</p>
+    <div class="newsletter-form">
+      <input type="email" class="newsletter-input" placeholder="Your email address" id="email-input">
+      <button class="newsletter-btn" onclick="subscribe()">Subscribe Free</button>
+    </div>
+    <p style="font-size:12px;color:var(--text3);margin-top:12px">No spam. Unsubscribe anytime. Available in Tamil and English.</p>
+  </div>
+</section>
+
+<!-- Contact -->
+<section id="contact" class="fade-in" style="padding-top:40px">
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:2rem;background:var(--card-bg);border:1px solid var(--card-border);border-radius:var(--radius-lg);padding:2.5rem;">
+    <div>
+      <div class="section-tag">Contact</div>
+      <div class="section-title" style="font-size:2rem;margin-bottom:1rem">Get in touch</div>
+      <p style="color:var(--text2);margin-bottom:1.5rem;font-size:15px">Have a question, want to volunteer, or need community support? We're here for you.</p>
+      <div style="display:flex;flex-direction:column;gap:14px">
+        <div style="display:flex;gap:12px;align-items:center">
+          <div style="width:38px;height:38px;border-radius:8px;background:rgba(192,57,43,0.15);display:flex;align-items:center;justify-content:center;font-size:16px">📧</div>
+          <div><div style="font-size:12px;color:var(--text3)">Email</div><div style="font-size:15px;font-weight:600">tnvmcare@gmail.com</div></div>
+        </div>
+        <div style="display:flex;gap:12px;align-items:center">
+          <div style="width:38px;height:38px;border-radius:8px;background:rgba(192,57,43,0.15);display:flex;align-items:center;justify-content:center;font-size:16px">📞</div>
+          <div><div style="font-size:12px;color:var(--text3)">Phone</div><div style="font-size:15px;font-weight:600">902-403-9114</div></div>
+        </div>
+        <div style="display:flex;gap:12px;align-items:center">
+          <div style="width:38px;height:38px;border-radius:8px;background:rgba(192,57,43,0.15);display:flex;align-items:center;justify-content:center;font-size:16px">📍</div>
+          <div><div style="font-size:12px;color:var(--text3)">Location</div><div style="font-size:15px;font-weight:600">Halifax, Nova Scotia, Canada</div></div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div style="display:flex;flex-direction:column;gap:12px">
+        <input type="text" placeholder="Your name" style="background:var(--dark3);border:1px solid var(--card-border);color:var(--text);padding:12px 14px;border-radius:10px;font-size:14px;font-family:'DM Sans',sans-serif;outline:none;width:100%">
+        <input type="email" placeholder="Your email" style="background:var(--dark3);border:1px solid var(--card-border);color:var(--text);padding:12px 14px;border-radius:10px;font-size:14px;font-family:'DM Sans',sans-serif;outline:none;width:100%">
+        <select style="background:var(--dark3);border:1px solid var(--card-border);color:var(--text2);padding:12px 14px;border-radius:10px;font-size:14px;font-family:'DM Sans',sans-serif;outline:none;width:100%">
+          <option>I want to join as a member</option>
+          <option>I want to volunteer</option>
+          <option>I need settlement support</option>
+          <option>I have a question about events</option>
+          <option>Other</option>
+        </select>
+        <textarea placeholder="Your message (optional)" rows="3" style="background:var(--dark3);border:1px solid var(--card-border);color:var(--text);padding:12px 14px;border-radius:10px;font-size:14px;font-family:'DM Sans',sans-serif;outline:none;resize:none;width:100%"></textarea>
+        <button class="btn-primary" onclick="submitForm()" style="align-self:flex-start;">Send Message</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-about">
+      <div class="nav-logo" style="margin-bottom:14px">
+        <div class="nav-logo-icon">த</div>
+        <div>
+          <div class="nav-logo-text">TNVM</div>
+          <div class="nav-logo-sub">Maritime Tamil Welfare Association</div>
+        </div>
+      </div>
+      <p>Serving Nova Scotia's Tamil community since 2023. Registered non-profit under the Registry of Joint Stock Companies, Nova Scotia.</p>
+      <p style="font-size:13px;color:var(--text3);margin-top:8px">RJSC #7032888 · Halifax, Nova Scotia, Canada</p>
+    </div>
+    <div class="footer-col">
+      <h4>Services</h4>
+      <a href="#">Tamil Language School</a>
+      <a href="#">Newcomer Settlement</a>
+      <a href="#">Educational Support</a>
+      <a href="#">Women's Empowerment</a>
+      <a href="#">Youth Leadership</a>
+      <a href="#">Professionals Network</a>
+    </div>
+    <div class="footer-col">
+      <h4>Community</h4>
+      <a href="#">Upcoming Events</a>
+      <a href="#">Photo Gallery</a>
+      <a href="#">E-Magazine</a>
+      <a href="#">Notice Board</a>
+      <a href="#">Youth Wall</a>
+      <a href="#">Volunteer</a>
+    </div>
+    <div class="footer-col">
+      <h4>Organisation</h4>
+      <a href="#">About TNVM</a>
+      <a href="#">Our Team</a>
+      <a href="#">RJSC Registration</a>
+      <a href="#">Contact Us</a>
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms of Use</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 Tamilargal Nala Vazhvu Mandram · Maritime Tamil Welfare Association</p>
+    <div class="footer-social">
+      <a href="#" class="social-icon" title="Facebook">f</a>
+      <a href="#" class="social-icon" title="Instagram">ig</a>
+      <a href="#" class="social-icon" title="WhatsApp">wa</a>
+      <a href="#" class="social-icon" title="YouTube">yt</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+// Tab switching
+function showTab(id, el) {
+  document.querySelectorAll('.nf-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nf-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('tab-'+id).classList.add('active');
+  el.classList.add('active');
+}
+
+// Language toggle
+function setLang(lang, el) {
+  document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+  el.classList.add('active');
+  if (lang === 'தமிழ்') {
+    alert('Tamil language mode — in the real site, all content would switch to Tamil. This demonstrates the bilingual feature TNVM will offer.');
+  }
+}
+
+// Newsletter subscribe
+function subscribe() {
+  const email = document.getElementById('email-input').value;
+  if (email && email.includes('@')) {
+    document.getElementById('email-input').value = '';
+    document.getElementById('email-input').placeholder = '✓ Thank you! You\'re subscribed.';
+    setTimeout(() => { document.getElementById('email-input').placeholder = 'Your email address'; }, 4000);
+  } else {
+    document.getElementById('email-input').style.borderColor = 'var(--red)';
+    setTimeout(() => { document.getElementById('email-input').style.borderColor = ''; }, 1500);
+  }
+}
+
+// Contact form
+function submitForm() {
+  alert('✓ Thank you for your message!\n\nIn the live website, this would be sent directly to tnvmcare@gmail.com. The team will respond within 24–48 hours.');
+}
+
+// Scroll animations
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.1 });
+document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+// Active nav
+const sections = document.querySelectorAll('section[id]');
+const navLinks = document.querySelectorAll('.nav-links a');
+window.addEventListener('scroll', () => {
+  let current = '';
+  sections.forEach(s => { if (window.scrollY >= s.offsetTop - 100) current = s.id; });
+  navLinks.forEach(a => {
+    a.classList.remove('active');
+    if (a.getAttribute('href') === '#' + current || (current === '' && a.getAttribute('href') === '#')) a.classList.add('active');
+  });
+});
+</script>
+</body>
+</html>
